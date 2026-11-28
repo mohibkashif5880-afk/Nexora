@@ -1,0 +1,68 @@
+NEXORA WEBSITE — GITHUB PAGES + GOOGLE SHEETS
+
+WHAT'S INCLUDED
+- Responsive NEXORA storefront
+- Mobile Accessories and Men's Watches collections
+- Cart and Cash on Delivery checkout
+- Contact Us, Privacy Policy, Return & Exchange Policy
+- Pakistan delivery information (within 7 working days)
+- Google Apps Script receiver to save checkout orders in Google Sheets
+
+IMPORTANT BEFORE ACCEPTING REAL ORDERS
+The website cannot save orders until you connect your Google Sheet using the steps below. Do not advertise checkout as live until you test it.
+
+PART A — PREPARE THE GOOGLE SHEET
+1. Open your Google Sheet named “NEXORA Orders”.
+2. Rename the bottom sheet tab to exactly: Orders
+3. Put these column headings in row 1, from A1 to J1:
+   A1 Order ID
+   B1 Order Date
+   C1 Customer Name
+   D1 Phone
+   E1 Address
+   F1 City
+   G1 Province
+   H1 Products
+   I1 Order Notes
+   J1 Payment Method
+
+PART B — ADD THE ORDER RECEIVER
+1. In the Google Sheet, open Extensions → Apps Script.
+2. Remove any sample code in the editor.
+3. Open GoogleAppsScript.gs from this website folder, copy all its code, and paste it into Apps Script.
+4. Click Save. Give the project a name such as NEXORA Orders.
+5. Click Deploy → New deployment.
+6. Click the gear icon / Select type and choose Web app.
+7. Set “Execute as” to Me.
+8. Set access to Anyone (so the public website checkout can submit orders).
+9. Click Deploy and complete Google's authorization prompts. Use the account that owns the order spreadsheet.
+10. Copy the Web app URL shown after deployment. It should end in /exec.
+
+PART C — CONNECT THE WEBSITE
+1. Open index.html in a text editor.
+2. Find this line near the bottom:
+   const ORDER_SCRIPT_URL = 'PASTE_YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE';
+3. Replace only the placeholder text with your copied /exec URL, keeping the single quotes.
+4. Save index.html.
+
+PART D — TEST BEFORE SHARING
+1. Open the website on your computer.
+2. Add a product to the cart and submit a test order using your own test details.
+3. Check the Orders tab in Google Sheets. A new row should appear.
+4. If you change the Apps Script code later, use Deploy → Manage deployments → Edit → New version → Deploy.
+
+PART E — PUBLISH ON GITHUB PAGES (NO PAID DOMAIN NEEDED)
+1. Sign in to GitHub and create a new repository named nexora-store.
+2. Upload the contents of the nexora_website folder (index.html, assets folder, GoogleAppsScript.gs, and this guide). Upload the files inside the folder, not the outer folder itself.
+3. In the repository, open Settings → Pages.
+4. Under Build and deployment, choose Deploy from a branch.
+5. Choose branch main and folder /(root), then Save.
+6. Wait for GitHub Pages to publish. GitHub will show the free website address on the Pages screen.
+
+PRODUCT PRICES
+No prices were supplied, so the site does not invent prices. Contact customers to confirm current prices until you add accurate prices to the catalogue.
+
+POLICY NOTE
+Review the Return & Exchange Policy and add your final return window/shipping rules before publishing. The current wording asks customers to contact support for approval and does not promise an unconfirmed return period.
+
+SUPPORT WHATSAPP: 03219571152
