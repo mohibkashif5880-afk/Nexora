@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="NEXORA — mobile accessories and men's watches. Shop online in Pakistan with Cash on Delivery.">
 <title>NEXORA | Technology Meets Style</title>
+
 <style>
 :root{--ink:#171717;--muted:#6c6861;--gold:#b88b35;--cream:#f6f2eb;--line:#e9e3d9;--white:#fff}
 *{box-sizing:border-box}
@@ -31,7 +31,7 @@ h1{font-size:clamp(38px,5vw,65px);line-height:1.02;margin:16px 0}
 .btn{display:inline-block;background:var(--ink);color:#fff;border:0;border-radius:30px;padding:13px 22px;font-weight:750;cursor:pointer}
 .btn.gold{background:var(--gold)}
 .btn.light{background:#fff;color:var(--ink);border:1px solid var(--line)}
-.btn:disabled{opacity:.6;cursor:not-allowed}
+.btn:disabled{opacity:.5;cursor:not-allowed}
 .section{padding:35px 0}
 .section-head{display:flex;justify-content:space-between;align-items:end;gap:15px;margin-bottom:20px}
 .section h2{font-size:29px;margin:0}
@@ -42,15 +42,16 @@ h1{font-size:clamp(38px,5vw,65px);line-height:1.02;margin:16px 0}
 .cat-art{font-size:65px;filter:drop-shadow(0 12px 10px #0002)}
 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
 .product{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff}
+.product-image{width:100%;height:220px;background:linear-gradient(145deg,#f8f5ef,#e9e2d6);display:grid;place-items:center;font-size:72px}
 .product img{width:100%;height:220px;object-fit:cover;background:var(--cream);display:block}
 .product-info{padding:14px}
-.variant-select{width:100%;margin-top:10px;padding:10px;border:1px solid var(--line);border-radius:9px;background:#fff}
-.variant-label{display:block;font-size:12px;font-weight:700;margin-top:10px;color:var(--muted)}
-.product h3{font-size:15px;margin:0 0 7px}
-.product small{color:var(--muted)}
+.product-info h3{font-size:15px;margin:0 0 7px}
+.product-info small{color:var(--muted)}
+.product-price{display:block;margin-top:8px;font-size:17px}
 .product-actions{display:flex;gap:8px;margin-top:12px}
 .product-actions button{flex:1;padding:10px 8px;border-radius:9px;border:1px solid var(--line);background:#fff;cursor:pointer;font-weight:700;font-size:12px}
 .product-actions button:first-child{background:var(--ink);color:#fff;border-color:var(--ink)}
+.product-actions button:disabled{opacity:.45;cursor:not-allowed}
 .product-click{display:block;width:100%;padding:0;border:0;background:transparent;text-align:left;cursor:pointer;color:inherit}
 .product-click:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .product .product-info{pointer-events:none}
@@ -64,6 +65,7 @@ h1{font-size:clamp(38px,5vw,65px);line-height:1.02;margin:16px 0}
 .return-panel h3{margin-top:0}
 .return-panel p,.return-panel li{line-height:1.65;color:#514e49}
 .detail-variant{width:100%;padding:12px;border:1px solid var(--line);border-radius:9px;background:#fff;margin:8px 0 18px}
+.variant-label{display:block;font-size:12px;font-weight:700;margin-top:10px;color:var(--muted)}
 .notice{background:#f7f4ef;border:1px solid var(--line);border-radius:14px;padding:16px;margin:18px 0;color:#514b42}
 .features{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:26px 0}
 .feature{background:var(--cream);border-radius:14px;padding:18px;text-align:center;font-weight:700}
@@ -109,7 +111,7 @@ nav.open{display:flex}
 .nav{padding:14px 15px}
 .logo{font-size:26px}
 .grid{gap:10px}
-.product img{height:165px}
+.product img,.product-image{height:165px}
 .product-info{padding:10px}
 .page-title{font-size:29px}
 .form{grid-template-columns:1fr}
@@ -119,20 +121,21 @@ nav.open{display:flex}
 }
 </style>
 </head>
+
 <body>
 
 <div class="topbar">🚚 CASH ON DELIVERY ACROSS PAKISTAN &nbsp; | &nbsp; DELIVERY WITHIN 7 WORKING DAYS &nbsp; | &nbsp; WHATSAPP: 03219571152</div>
 
 <header>
 <div class="nav">
-<a class="logo" href="#" onclick="showPage('home')">NEX<span>O</span>RA</a>
+<a class="logo" href="#" onclick="showPage('home');return false">NEX<span>O</span>RA</a>
 <nav id="nav">
-<a href="#" onclick="showPage('home')">Home</a>
-<a href="#" onclick="showPage('accessories')">Accessories</a>
-<a href="#" onclick="showPage('watches')">Watches</a>
-<a href="#" onclick="showPage('contact')">Contact Us</a>
-<a href="#" onclick="showPage('privacy')">Privacy</a>
-<a href="#" onclick="showPage('returns')">Returns</a>
+<a href="#" onclick="showPage('home');return false">Home</a>
+<a href="#" onclick="showPage('accessories');return false">Accessories</a>
+<a href="#" onclick="showPage('watches');return false">Watches</a>
+<a href="#" onclick="showPage('contact');return false">Contact Us</a>
+<a href="#" onclick="showPage('privacy');return false">Privacy</a>
+<a href="#" onclick="showPage('returns');return false">Returns</a>
 </nav>
 <div>
 <button class="menu" onclick="document.getElementById('nav').classList.toggle('open')">☰</button>
@@ -192,7 +195,8 @@ nav.open{display:flex}
 <section id="accessories" class="page">
 <div class="eyebrow">THE EVERYDAY ESSENTIALS</div>
 <h1 class="page-title">Mobile Accessories</h1>
-<p class="muted">Audionic audio products, ZERO charging adapters from 15W to 100W, cables and headphones. Contact us for current prices.</p>
+<p class="muted">Explore Audionic audio products, ZORO charging adapters, cables and headphones.</p>
+<div class="notice">Prices shown are based on official listed prices checked for these products. Product availability and prices may change; NEXORA will confirm your order before dispatch.</div>
 <div class="grid" id="accessoryGrid"></div>
 </section>
 
@@ -274,8 +278,8 @@ nav.open{display:flex}
 <div class="eyebrow">YOUR SELECTION</div>
 <h1 class="page-title">Shopping Cart</h1>
 <div id="cartItems"></div>
-<div id="cartTotal" class="notice">No prices have been added yet. Your order total will be confirmed after product prices are set.</div>
-<button class="btn gold" onclick="showPage('checkout')">Continue to checkout</button>
+<div id="cartTotal" class="notice">Your cart is empty.</div>
+<button class="btn gold" id="checkoutButton" onclick="showPage('checkout')">Continue to checkout</button>
 <button class="btn light" onclick="showPage('accessories')">Continue shopping</button>
 </section>
 
@@ -329,16 +333,16 @@ Delivery charges: Enter your city<br>
 <div>
 <h4>Quick Links</h4>
 <div class="footer-links">
-<a href="#" onclick="showPage('accessories')">Accessories</a>
-<a href="#" onclick="showPage('watches')">Men's Watches</a>
-<a href="#" onclick="showPage('contact')">Contact Us</a>
+<a href="#" onclick="showPage('accessories');return false">Accessories</a>
+<a href="#" onclick="showPage('watches');return false">Men's Watches</a>
+<a href="#" onclick="showPage('contact');return false">Contact Us</a>
 </div>
 </div>
 <div>
 <h4>Customer Care</h4>
 <div class="footer-links">
-<a href="#" onclick="showPage('privacy')">Privacy Policy</a>
-<a href="#" onclick="showPage('returns')">Return Policy</a>
+<a href="#" onclick="showPage('privacy');return false">Privacy Policy</a>
+<a href="#" onclick="showPage('returns');return false">Return Policy</a>
 <a href="https://wa.me/923219571152" target="_blank" rel="noopener">WhatsApp: 03219571152</a>
 </div>
 </div>
@@ -348,6 +352,7 @@ Delivery charges: Enter your city<br>
 <div id="toast" class="toast"></div>
 
 <script>
+/* WATCH COLLECTION — PRESERVED */
 const watchProducts = [
 {"name":"Classic Round Watch","variants":[{"label":"Silver / grey strap","image":"watch-1-1.jpg"},{"label":"Black strap","image":"watch-1-2.jpg"},{"label":"Blue strap","image":"watch-1-3.jpg"}],"price":3900},
 {"name":"Gold-Tone Round Watch","variants":[{"label":"Silver and gold","image":"watch-2-1.jpg"},{"label":"Gold-tone","image":"watch-2-2.jpg"},{"label":"Gold-tone with blue dial","image":"watch-2-3.jpg"}],"price":3907},
@@ -393,20 +398,27 @@ const watchProducts = [
 {"name":"Silver Square White-Dial Watch","variants":[{"label":"As shown","image":"watch-7-7.jpg"}],"price":4200}
 ];
 
+/* ACCESSORIES — VERIFIED LISTED PRICES */
 const accessories=[
-['Audionic Wireless Earbuds','Earbuds','🎧'],
-['Audionic Handsfree','Wired audio','🎵'],
-['ZERO Adapter 15W','Charging adapter','🔌'],
-['ZERO Adapter 20W','Charging adapter','🔌'],
-['ZERO Adapter 25W','Charging adapter','🔌'],
-['ZERO Adapter 33W','Charging adapter','🔌'],
-['ZERO Adapter 45W','Charging adapter','🔌'],
-['ZERO Adapter 65W','Charging adapter','🔌'],
-['ZERO Adapter 100W','Charging adapter','⚡'],
-['USB Charging Cable','Charging cable','🔗'],
-['Type-C Cable','Charging cable','🔗'],
-['Over-Ear Headphones','Headphones','🎧'],
-['Wireless Headphones','Headphones','🎧']
+{name:"Audionic Airbud 690 ION",category:"Wireless Earbuds",icon:"🎧",price:2999},
+{name:"Audionic Airbud 425",category:"Wireless Earbuds",icon:"🎧",price:3399},
+{name:"Audionic Airbud 730 ENC",category:"Wireless Earbuds",icon:"🎧",price:3999},
+{name:"Audionic Airbud 595 Flip",category:"Wireless Earbuds",icon:"🎧",price:4299},
+
+{name:"Audionic Max Pro 5",category:"Wired Handsfree",icon:"🎵",price:699},
+{name:"Audionic Damac D-50",category:"Wired Handsfree",icon:"🎵",price:699},
+{name:"Audionic ICON 2",category:"Wired Handsfree",icon:"🎵",price:599},
+
+{name:"ZORO 12W Z-602",category:"Charging Adapter",icon:"🔌",price:649},
+{name:"ZORO 22.5W Clip Charger",category:"Charging Adapter",icon:"🔌",price:899},
+{name:"ZORO 25W Z-601",category:"Charging Adapter",icon:"🔌",price:999},
+{name:"ZORO 55W Car Charger",category:"Car Charger",icon:"⚡",price:999},
+
+{name:"USB Charging Cable",category:"Charging Cable",icon:"🔗",price:null},
+{name:"Type-C Charging Cable",category:"Charging Cable",icon:"🔗",price:null},
+
+{name:"Audionic Hammer Wireless Headphone",category:"Wireless Headphones",icon:"🎧",price:5999},
+{name:"Audionic Hammer 110 Ultra",category:"Wireless Headphones",icon:"🎧",price:6999}
 ];
 
 let cart=[];
@@ -415,20 +427,24 @@ let currentVariantIndex=0;
 
 const ORDER_SCRIPT_URL='https://script.google.com/macros/s/AKfycbyDqr8QwBJhtCxS1rzX9XElIRVxJ2bV1ayQRoX4_W0xEmImgkBrihOMsLSMJlll4qFbdQ/exec';
 
+function money(amount){
+ return Number(amount).toLocaleString('en-PK');
+}
+
 function getDeliveryCharge(city){
  return city.trim().toLowerCase()==='faisalabad'?300:400;
 }
 
 function updateCheckoutSummary(){
  const city=document.querySelector('#checkoutForm [name="city"]').value;
- const subtotal=cart.reduce((sum,x)=>sum+(x.price||0),0);
+ const subtotal=cart.reduce((sum,x)=>sum+x.price,0);
  const delivery=city.trim()?getDeliveryCharge(city):0;
  const total=subtotal+delivery;
 
  document.getElementById('checkoutSummary').innerHTML=
- 'Product subtotal: PKR '+subtotal.toLocaleString('en-PK')+'<br>'+
- 'Delivery charges: '+(city.trim()?'PKR '+delivery.toLocaleString('en-PK'):'Enter your city')+'<br>'+
- '<strong>Grand total: PKR '+total.toLocaleString('en-PK')+'</strong>';
+ 'Product subtotal: PKR '+money(subtotal)+'<br>'+
+ 'Delivery charges: '+(city.trim()?'PKR '+money(delivery):'Enter your city')+'<br>'+
+ '<strong>Grand total: PKR '+money(total)+'</strong>';
 }
 
 function showPage(id){
@@ -440,14 +456,19 @@ function showPage(id){
  if(id==='checkout')updateCheckoutSummary();
 }
 
-function toast(s){
+function toast(message){
  const t=document.getElementById('toast');
- t.textContent=s;
+ t.textContent=message;
  t.style.display='block';
  setTimeout(()=>t.style.display='none',2400);
 }
 
 function addCart(name,variant='',price=null){
+ if(price===null||price===undefined){
+  toast('Price coming soon. Please contact us.');
+  return;
+ }
+
  cart.push({name,variant,price});
  document.getElementById('cartCount').textContent=cart.length;
  toast(name+' added to cart');
@@ -455,16 +476,23 @@ function addCart(name,variant='',price=null){
 }
 
 function renderProducts(){
- document.getElementById('accessoryGrid').innerHTML=accessories.map(p=>
- `<article class="product">
- <div style="height:220px;background:linear-gradient(145deg,#f8f5ef,#e9e2d6);display:grid;place-items:center;font-size:72px">${p[2]}</div>
- <div class="product-info">
- <h3>${p[0]}</h3><small>${p[1]} · Price coming soon</small>
- <div class="product-actions">
- <button onclick="addCart('${p[0]}')">Add to cart</button>
- <button onclick="toast('Product details coming soon')">Details</button>
- </div></div></article>`
- ).join('');
+
+ document.getElementById('accessoryGrid').innerHTML=accessories.map((p,i)=>`
+ <article class="product">
+  <div class="product-image">${p.icon}</div>
+  <div class="product-info">
+   <h3>${p.name}</h3>
+   <small>${p.category}</small>
+   <strong class="product-price">${p.price===null?'Price coming soon':'PKR '+money(p.price)}</strong>
+   <div class="product-actions">
+    <button ${p.price===null?'disabled':''} onclick="addAccessoryToCart(${i})">
+     ${p.price===null?'Unavailable':'Add to cart'}
+    </button>
+    <button onclick="showAccessoryInfo(${i})">Details</button>
+   </div>
+  </div>
+ </article>
+ `).join('');
 
  document.getElementById('watchGrid').innerHTML=watchProducts.map((p,i)=>{
  const v=p.variants[0];
@@ -473,11 +501,25 @@ function renderProducts(){
  <img src="assets/${v.image}" alt="${p.name}">
  <div class="product-info">
  <h3>${p.name}</h3>
- <strong class="watch-price">PKR ${p.price.toLocaleString('en-PK')}</strong><br>
+ <strong class="product-price">PKR ${money(p.price)}</strong><br>
  <small>${p.variants.length>1?p.variants.length+' colour options':'Individual watch design'}</small>
  <div class="product-actions"><span class="btn" style="display:block;text-align:center">View Details</span></div>
  </div></button></article>`;
  }).join('');
+}
+
+function addAccessoryToCart(index){
+ const p=accessories[index];
+ addCart(p.name,'',p.price);
+}
+
+function showAccessoryInfo(index){
+ const p=accessories[index];
+ const price=p.price===null?'Price will be announced soon.':'Current listed price: PKR '+money(p.price);
+ alert(
+  p.name+'\n\nCategory: '+p.category+'\n'+price+
+  '\n\nFor product availability, contact NEXORA on WhatsApp: 03219571152.'
+ );
 }
 
 function openWatchDetail(i){
@@ -486,7 +528,7 @@ function openWatchDetail(i){
  const p=watchProducts[i];
 
  document.getElementById('detailName').textContent=p.name;
- document.getElementById('detailPrice').textContent='PKR '+p.price.toLocaleString('en-PK');
+ document.getElementById('detailPrice').textContent='PKR '+money(p.price);
  document.getElementById('detailImage').src='assets/'+p.variants[0].image;
  document.getElementById('detailImage').alt=p.name;
  document.getElementById('detailDescription').textContent='A stylish '+p.name.toLowerCase()+' from the NEXORA collection. Choose an available colour or style below before adding it to your cart.';
@@ -498,6 +540,7 @@ function openWatchDetail(i){
  }else{
   wrap.innerHTML='<p class="muted">Style: '+p.variants[0].label+'</p>';
  }
+
  showPage('watchDetail');
 }
 
@@ -515,23 +558,29 @@ function addCurrentWatchToCart(){
 
 function renderCart(){
  const el=document.getElementById('cartItems');
+ const checkoutButton=document.getElementById('checkoutButton');
 
  if(!cart.length){
   el.innerHTML='<p class="muted">Your cart is empty.</p>';
   document.getElementById('cartTotal').textContent='Your cart is empty.';
+  checkoutButton.disabled=true;
   updateCheckoutSummary();
   return;
  }
 
+ checkoutButton.disabled=false;
+
  el.innerHTML=cart.map((x,i)=>
  `<div class="cart-row">
- <div><strong>${x.name}</strong><br><small class="muted">${x.variant||''}</small>${x.price!==null?`<br><strong>PKR ${x.price.toLocaleString('en-PK')}</strong>`:''}</div>
+ <div><strong>${x.name}</strong><br>
+ <small class="muted">${x.variant||''}</small><br>
+ <strong>PKR ${money(x.price)}</strong></div>
  <button class="btn light" onclick="removeCartItem(${i})">Remove</button>
  </div>`
  ).join('');
 
- const subtotal=cart.reduce((sum,x)=>sum+(x.price||0),0);
- document.getElementById('cartTotal').textContent='Product subtotal: PKR '+subtotal.toLocaleString('en-PK')+'. Delivery charges are calculated at checkout.';
+ const subtotal=cart.reduce((sum,x)=>sum+x.price,0);
+ document.getElementById('cartTotal').textContent='Product subtotal: PKR '+money(subtotal)+'. Delivery charges are calculated at checkout.';
  updateCheckoutSummary();
 }
 
@@ -557,7 +606,7 @@ document.getElementById('checkoutForm').addEventListener('submit',async e=>{
  if(!e.target.reportValidity())return;
 
  const d=Object.fromEntries(new FormData(e.target).entries());
- const subtotal=cart.reduce((sum,x)=>sum+(x.price||0),0);
+ const subtotal=cart.reduce((sum,x)=>sum+x.price,0);
  const delivery=getDeliveryCharge(d.city);
 
  const payload={
@@ -566,7 +615,7 @@ document.getElementById('checkoutForm').addEventListener('submit',async e=>{
   address:d.address,
   city:d.city,
   province:d.province,
-  products:cart.map(x=>x.name+(x.variant?' - '+x.variant:'')+(x.price!==null?' - PKR '+x.price:'')).join(' | '),
+  products:cart.map(x=>x.name+(x.variant?' - '+x.variant:'')+' - PKR '+x.price).join(' | '),
   subtotal:subtotal,
   deliveryCharges:delivery,
   total:subtotal+delivery,
@@ -609,5 +658,6 @@ document.getElementById('checkoutForm').addEventListener('submit',async e=>{
 renderProducts();
 updateCheckoutSummary();
 </script>
+
 </body>
 </html>
