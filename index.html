@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -416,19 +417,15 @@ const accessories=[
 {name:"Audionic Airbud 425",category:"Wireless Earbuds",icon:"🎧",price:3399,image:"audionic-earbuds-blue.webp"},
 {name:"Audionic Airbud 730 ENC",category:"Wireless Earbuds",icon:"🎧",price:3999,image:"audionic-silver-earbuds.webp"},
 {name:"Audionic Airbud 595 Flip",category:"Wireless Earbuds",icon:"🎧",price:4299,image:"wireless-earbuds-display-case.webp"},
-
 {name:"Audionic Max Pro 5",category:"Wired Handsfree",icon:"🎵",price:699,image:"vizo-type-c-handsfree.webp"},
 {name:"Audionic Damac D-50",category:"Wired Handsfree",icon:"🎵",price:699,image:"audionic-white-earbuds.webp"},
 {name:"Audionic ICON 2",category:"Wired Handsfree",icon:"🎵",price:599,image:null},
-
 {name:"ZORO 12W Z-602",category:"Charging Adapter",icon:"🔌",price:649,image:"zore-dual-usb-adapter.webp"},
 {name:"ZORO 22.5W Clip Charger",category:"Charging Adapter",icon:"🔌",price:899,image:null},
 {name:"ZORO 25W Z-601",category:"Charging Adapter",icon:"🔌",price:999,image:null},
 {name:"ZORO 55W Car Charger",category:"Car Charger",icon:"⚡",price:999,image:null},
-
 {name:"USB Charging Cable",category:"Charging Cable",icon:"🔗",price:null,image:null},
 {name:"Type-C Charging Cable",category:"Charging Cable",icon:"🔗",price:null,image:null},
-
 {name:"Audionic Hammer Wireless Headphone",category:"Wireless Headphones",icon:"🎧",price:5999,image:"audionic-black-headphones.webp"},
 {name:"Audionic Hammer 110 Ultra",category:"Wireless Headphones",icon:"🎧",price:6999,image:"gaming-wireless-headphones.webp"}
 ];
@@ -511,7 +508,7 @@ function renderProducts(){
  document.getElementById('accessoryGrid').innerHTML=accessories.map((p,i)=>`
  <article class="product">
   ${p.image
-   ? `<img class="accessory-image" src="images/accessories/${p.image}" alt="${p.name}" loading="lazy" onerror="this.outerHTML='<div class=\\'product-image\\'>${p.icon}</div>'">`
+   ? `<img class="accessory-image" src="assets/${p.image}" alt="${p.name}" loading="lazy" onerror="this.outerHTML='<div class=\\'product-image\\'>${p.icon}</div>'">`
    : `<div class="product-image">${p.icon}</div>`
   }
   <div class="product-info">
@@ -530,7 +527,7 @@ function renderProducts(){
 
  document.getElementById('accessoryGallery').innerHTML=accessoryGallery.map(p=>`
  <article class="product">
-  <img class="accessory-image" src="images/accessories/${p.image}" alt="${p.name}" loading="lazy">
+  <img class="accessory-image" src="assets/${p.image}" alt="${p.name}" loading="lazy" onerror="this.outerHTML='<div class=\\'product-image\\'>🎧</div>'">
   <div class="product-info">
    <h3>${p.name}</h3>
    <small>NEXORA accessory collection</small>
