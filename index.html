@@ -44,6 +44,7 @@ h1{font-size:clamp(38px,5vw,65px);line-height:1.02;margin:16px 0}
 .product{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff}
 .product-image{width:100%;height:220px;background:linear-gradient(145deg,#f8f5ef,#e9e2d6);display:grid;place-items:center;font-size:72px}
 .product img{width:100%;height:220px;object-fit:cover;background:var(--cream);display:block}
+.accessory-image{width:100%;height:220px;object-fit:contain;background:linear-gradient(145deg,#f8f5ef,#e9e2d6);display:block;padding:12px}
 .product-info{padding:14px}
 .product-info h3{font-size:15px;margin:0 0 7px}
 .product-info small{color:var(--muted)}
@@ -111,7 +112,7 @@ nav.open{display:flex}
 .nav{padding:14px 15px}
 .logo{font-size:26px}
 .grid{gap:10px}
-.product img,.product-image{height:165px}
+.product img,.product-image,.accessory-image{height:165px}
 .product-info{padding:10px}
 .page-title{font-size:29px}
 .form{grid-template-columns:1fr}
@@ -196,8 +197,19 @@ nav.open{display:flex}
 <div class="eyebrow">THE EVERYDAY ESSENTIALS</div>
 <h1 class="page-title">Mobile Accessories</h1>
 <p class="muted">Explore Audionic audio products, ZORO charging adapters, cables and headphones.</p>
-<div class="notice">Prices shown are based on official listed prices checked for these products. Product availability and prices may change; NEXORA will confirm your order before dispatch.</div>
+<div class="notice">Prices shown are based on listed prices for these products. Product availability and prices may change; NEXORA will confirm your order before dispatch.</div>
 <div class="grid" id="accessoryGrid"></div>
+
+<div class="section">
+<div class="section-head">
+<div>
+<div class="eyebrow">MORE TO EXPLORE</div>
+<h2>Accessory photo collection</h2>
+<p class="muted">Browse more styles from our accessories collection.</p>
+</div>
+</div>
+<div class="grid" id="accessoryGallery"></div>
+</div>
 </section>
 
 <section id="watches" class="page">
@@ -398,27 +410,46 @@ const watchProducts = [
 {"name":"Silver Square White-Dial Watch","variants":[{"label":"As shown","image":"watch-7-7.jpg"}],"price":4200}
 ];
 
-/* ACCESSORIES — VERIFIED LISTED PRICES */
+/* ACCESSORIES WITH PRODUCT IMAGES */
 const accessories=[
-{name:"Audionic Airbud 690 ION",category:"Wireless Earbuds",icon:"🎧",price:2999},
-{name:"Audionic Airbud 425",category:"Wireless Earbuds",icon:"🎧",price:3399},
-{name:"Audionic Airbud 730 ENC",category:"Wireless Earbuds",icon:"🎧",price:3999},
-{name:"Audionic Airbud 595 Flip",category:"Wireless Earbuds",icon:"🎧",price:4299},
+{name:"Audionic Airbud 690 ION",category:"Wireless Earbuds",icon:"🎧",price:2999,image:"audionic-earbuds-teal.webp"},
+{name:"Audionic Airbud 425",category:"Wireless Earbuds",icon:"🎧",price:3399,image:"audionic-earbuds-blue.webp"},
+{name:"Audionic Airbud 730 ENC",category:"Wireless Earbuds",icon:"🎧",price:3999,image:"audionic-silver-earbuds.webp"},
+{name:"Audionic Airbud 595 Flip",category:"Wireless Earbuds",icon:"🎧",price:4299,image:"wireless-earbuds-display-case.webp"},
 
-{name:"Audionic Max Pro 5",category:"Wired Handsfree",icon:"🎵",price:699},
-{name:"Audionic Damac D-50",category:"Wired Handsfree",icon:"🎵",price:699},
-{name:"Audionic ICON 2",category:"Wired Handsfree",icon:"🎵",price:599},
+{name:"Audionic Max Pro 5",category:"Wired Handsfree",icon:"🎵",price:699,image:"vizo-type-c-handsfree.webp"},
+{name:"Audionic Damac D-50",category:"Wired Handsfree",icon:"🎵",price:699,image:"audionic-white-earbuds.webp"},
+{name:"Audionic ICON 2",category:"Wired Handsfree",icon:"🎵",price:599,image:null},
 
-{name:"ZORO 12W Z-602",category:"Charging Adapter",icon:"🔌",price:649},
-{name:"ZORO 22.5W Clip Charger",category:"Charging Adapter",icon:"🔌",price:899},
-{name:"ZORO 25W Z-601",category:"Charging Adapter",icon:"🔌",price:999},
-{name:"ZORO 55W Car Charger",category:"Car Charger",icon:"⚡",price:999},
+{name:"ZORO 12W Z-602",category:"Charging Adapter",icon:"🔌",price:649,image:"zore-dual-usb-adapter.webp"},
+{name:"ZORO 22.5W Clip Charger",category:"Charging Adapter",icon:"🔌",price:899,image:null},
+{name:"ZORO 25W Z-601",category:"Charging Adapter",icon:"🔌",price:999,image:null},
+{name:"ZORO 55W Car Charger",category:"Car Charger",icon:"⚡",price:999,image:null},
 
-{name:"USB Charging Cable",category:"Charging Cable",icon:"🔗",price:null},
-{name:"Type-C Charging Cable",category:"Charging Cable",icon:"🔗",price:null},
+{name:"USB Charging Cable",category:"Charging Cable",icon:"🔗",price:null,image:null},
+{name:"Type-C Charging Cable",category:"Charging Cable",icon:"🔗",price:null,image:null},
 
-{name:"Audionic Hammer Wireless Headphone",category:"Wireless Headphones",icon:"🎧",price:5999},
-{name:"Audionic Hammer 110 Ultra",category:"Wireless Headphones",icon:"🎧",price:6999}
+{name:"Audionic Hammer Wireless Headphone",category:"Wireless Headphones",icon:"🎧",price:5999,image:"audionic-black-headphones.webp"},
+{name:"Audionic Hammer 110 Ultra",category:"Wireless Headphones",icon:"🎧",price:6999,image:"gaming-wireless-headphones.webp"}
+];
+
+/* ADDITIONAL UPLOADED ACCESSORY PHOTOS */
+const accessoryGallery=[
+{image:"zero-white-wireless-earbuds.webp",name:"Wireless earbuds"},
+{image:"zero-black-wireless-earbuds.webp",name:"Black wireless earbuds"},
+{image:"gaming-earbuds-rgb-case.webp",name:"Gaming earbuds"},
+{image:"zero-nebula-earbuds.webp",name:"Nebula earbuds"},
+{image:"wireless-earbuds-orange-case.webp",name:"Wireless earbuds"},
+{image:"zero-nebula-promo-banner.webp",name:"Nebula earbuds collection"},
+{image:"audionic-white-earbuds.webp",name:"Audionic earbuds"},
+{image:"audionic-silver-earbuds.webp",name:"Audionic earbuds"},
+{image:"audionic-earbuds-teal.webp",name:"Audionic earbuds"},
+{image:"audionic-earbuds-blue.webp",name:"Audionic earbuds"},
+{image:"wireless-earbuds-display-case.webp",name:"Wireless earbuds"},
+{image:"vizo-type-c-handsfree.webp",name:"Type-C handsfree"},
+{image:"zore-dual-usb-adapter.webp",name:"USB charging adapter"},
+{image:"gaming-wireless-headphones.webp",name:"Wireless headphones"},
+{image:"audionic-black-headphones.webp",name:"Audionic headphones"}
 ];
 
 let cart=[];
@@ -464,12 +495,12 @@ function toast(message){
 }
 
 function addCart(name,variant='',price=null){
- if(price===null||price===undefined){
+ if(price===null||price===undefined||!Number.isFinite(Number(price))||Number(price)<=0){
   toast('Price coming soon. Please contact us.');
   return;
  }
 
- cart.push({name,variant,price});
+ cart.push({name,variant,price:Number(price)});
  document.getElementById('cartCount').textContent=cart.length;
  toast(name+' added to cart');
  updateCheckoutSummary();
@@ -479,7 +510,10 @@ function renderProducts(){
 
  document.getElementById('accessoryGrid').innerHTML=accessories.map((p,i)=>`
  <article class="product">
-  <div class="product-image">${p.icon}</div>
+  ${p.image
+   ? `<img class="accessory-image" src="images/accessories/${p.image}" alt="${p.name}" loading="lazy" onerror="this.outerHTML='<div class=\\'product-image\\'>${p.icon}</div>'">`
+   : `<div class="product-image">${p.icon}</div>`
+  }
   <div class="product-info">
    <h3>${p.name}</h3>
    <small>${p.category}</small>
@@ -490,6 +524,16 @@ function renderProducts(){
     </button>
     <button onclick="showAccessoryInfo(${i})">Details</button>
    </div>
+  </div>
+ </article>
+ `).join('');
+
+ document.getElementById('accessoryGallery').innerHTML=accessoryGallery.map(p=>`
+ <article class="product">
+  <img class="accessory-image" src="images/accessories/${p.image}" alt="${p.name}" loading="lazy">
+  <div class="product-info">
+   <h3>${p.name}</h3>
+   <small>NEXORA accessory collection</small>
   </div>
  </article>
  `).join('');
@@ -600,6 +644,11 @@ document.getElementById('checkoutForm').addEventListener('submit',async e=>{
 
  if(!cart.length){
   msg.textContent='Please add at least one item to your cart before placing an order.';
+  return;
+ }
+
+ if(cart.some(x=>!Number.isFinite(Number(x.price))||Number(x.price)<=0)){
+  msg.textContent='One or more products have an invalid price. Please review your cart.';
   return;
  }
 
