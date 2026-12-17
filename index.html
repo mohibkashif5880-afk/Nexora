@@ -5,9 +5,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>NEXORA Pakistan | Mobile Accessories & Men's Watches</title>
+<title>NEXORA Pakistan | Men's Watches & Mobile Accessories</title>
 
-<meta name="description" content="Shop mobile accessories, wireless earbuds, headphones, chargers and stylish men's watches at NEXORA Pakistan. Enjoy Cash on Delivery across Pakistan.">
+<meta name="description" content="Discover stylish men's watches and mobile accessories at NEXORA Pakistan. Shop online with Cash on Delivery and nationwide delivery across Pakistan.">
 
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#090e18">
@@ -664,6 +664,8 @@ footer{
  .sale-countdown strong{font-size:19px}
 }
 </style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"NEXORA Pakistan","url":"https://mohibkashif5880-afk.github.io/Nexora/","logo":"https://mohibkashif5880-afk.github.io/Nexora/nexora-concept.png","description":"Online store for men's watches and mobile accessories in Pakistan."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"NEXORA Pakistan","url":"https://mohibkashif5880-afk.github.io/Nexora/"}</script>
 </head>
 
 <body>
@@ -1210,6 +1212,8 @@ function addCart(name,variant='',price=null){
  updateCheckoutSummary();
 }
 
+function watchSlug(name){return name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');}
+
 function renderProducts(){
 
  document.getElementById('accessoryGrid').innerHTML=accessories.map((p,i)=>`
@@ -1228,17 +1232,17 @@ function renderProducts(){
 
  document.getElementById('watchGrid').innerHTML=watchProducts.map((p,i)=>{
   const v=p.variants[0];
-
+  const productUrl='watches/'+watchSlug(p.name)+'.html';
   return `<article class="product">
-   <button class="product-click" onclick="openWatchDetail(${i})" aria-label="View ${p.name} details">
-    <img src="assets/${v.image}" alt="${p.name}" onerror="this.outerHTML='<div class=\\'product-image\\'>⌚</div>'">
+   <a class="product-click" href="${productUrl}" aria-label="View ${p.name} details">
+    <img src="assets/${v.image}" alt="${p.name} men's watch at NEXORA Pakistan" loading="lazy" onerror="this.outerHTML='<div class=\'product-image\'>⌚</div>'">
     <div class="product-info">
      <h3>${p.name}</h3>
      ${priceMarkup(p.price)}
      <small>${p.variants.length>1?p.variants.length+' colour options':'Individual watch design'}</small>
      <div class="product-actions"><span class="btn" style="display:block;text-align:center">View Details</span></div>
     </div>
-   </button>
+   </a>
   </article>`;
  }).join('');
 }
@@ -1432,6 +1436,13 @@ document.getElementById('checkoutForm').addEventListener('submit',async e=>{
 
 renderProducts();
 updateCheckoutSummary();
+
+// Open the existing in-app product detail and cart flow when arriving from an SEO product page.
+const requestedWatchSlug=new URLSearchParams(window.location.search).get('watch');
+if(requestedWatchSlug){
+ const requestedWatchIndex=watchProducts.findIndex(p=>watchSlug(p.name)===requestedWatchSlug);
+ if(requestedWatchIndex>=0){showPage('watches');openWatchDetail(requestedWatchIndex);}
+}
 updateSaleCountdown();
 
 if(saleIsActive()){

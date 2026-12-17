@@ -1,0 +1,18 @@
+NEXORA SEO UPGRADE — DEPLOYMENT
+
+This package preserves the existing store and adds 42 crawlable, standalone watch product pages.
+
+UPLOAD TO GITHUB
+1. Extract this ZIP.
+2. Open https://github.com/mohibkashif5880-afk/Nexora.
+3. Upload/replace the package contents at the repository ROOT, not inside a new nested folder.
+4. Keep the current GitHub Pages publishing branch and commit the changes.
+5. Wait for the GitHub Pages deployment to finish.
+
+AFTER DEPLOYMENT
+1. Test /Nexora/sitemap.xml — it should list 43 URLs.
+2. Test /Nexora/robots.txt.
+3. In Google Search Console > Sitemaps, submit sitemap.xml.
+4. Use URL Inspection on the homepage and several product URLs, then Request indexing.
+
+The existing homepage, shopping cart, checkout, catalogue, images, policy pages and order integration are retained. Product pages link back into the existing product-detail and add-to-cart flow. Google controls indexing and ranking; neither is immediate or guaranteed.

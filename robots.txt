@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mohibkashif5880-afk.github.io/Nexora/sitemap.xml
