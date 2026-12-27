@@ -663,6 +663,94 @@ footer{
  .sale-heading{font-size:21px}
  .sale-countdown strong{font-size:19px}
 }
+
+/* Storefront art direction */
+:root{--ink:#22221f;--muted:#66645e;--gold:#876529;--cream:#f4f1e9;--line:#dedbd2;--white:#fff;--paper:#faf9f5}
+body{background:var(--paper);font-family:Arial,Helvetica,sans-serif;color:var(--ink)}
+.topbar{background:#252521;color:#f1eee5;font-size:11px;letter-spacing:.09em;padding:10px 16px}
+header{background:var(--paper);border-bottom:1px solid var(--line)}
+.nav,.wrap{max-width:1320px}
+.nav{padding:18px 32px;gap:24px}
+.logo{font-size:29px;font-weight:900;letter-spacing:.12em;line-height:1}
+.logo span{color:var(--gold)}
+nav{font-weight:600;font-size:14px;gap:30px}
+.nav .btn{border-radius:3px;padding:11px 18px;background:transparent;border:1px solid var(--ink)}
+.wrap{padding:0 32px}
+#home.page{padding:0 0 32px}
+.hero{margin:24px 0 0;max-width:none;min-height:430px;border-radius:0;background:#eae4d7;grid-template-columns: .9fr 1.1fr;align-items:stretch;overflow:hidden}
+.hero-copy{padding:clamp(30px,5vw,72px);align-self:center;position:relative;z-index:1}
+.eyebrow{color:var(--gold);font-size:11px;letter-spacing:.16em;font-weight:700}
+.hero h1,.section h2,.page-title{font-family:Georgia,'Times New Roman',serif;font-weight:400;letter-spacing:-.045em}
+.hero h1{font-size:clamp(44px,5.5vw,82px);line-height:.98;margin:20px 0}
+.hero p{font-size:16px;line-height:1.6;max-width:390px;color:#514f47;margin:0 0 24px}
+.btn{border-radius:3px;padding:12px 19px;font-weight:600;font-size:14px}
+.btn.gold{background:var(--ink);color:#fff}
+.btn.light{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.hero-art{position:relative;display:flex;align-items:center;justify-content:center;min-height:400px;padding:32px 42px 48px;background:#e0d9c9;overflow:hidden}
+.hero-art:before{content:"";position:absolute;width:70%;aspect-ratio:1;border:1px solid #c4bba7;border-radius:50%}
+.hero-art img{position:relative;width:min(78%,390px);height:auto;max-height:340px;object-fit:contain;border-radius:0;mix-blend-mode:multiply}
+.hero-caption{position:absolute;bottom:15px;left:22px;right:22px;display:flex;justify-content:space-between;gap:8px;font-size:10px;letter-spacing:.09em;text-transform:uppercase;color:#534e42}
+.section{padding:38px 0 0}
+.section-head{border-bottom:1px solid var(--line);padding-bottom:15px;margin-bottom:17px;align-items:end}
+.section h2{font-size:clamp(30px,3.5vw,48px);line-height:1.1;margin:5px 0 0}
+.categories{gap:16px}
+.cat{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:0;background:#eeebe2;padding:24px;min-height:190px;align-items:center}
+.cat h3{font-family:Georgia,'Times New Roman',serif;font-weight:400;font-size:clamp(23px,2.5vw,35px);letter-spacing:-.04em}
+.cat p{font-size:14px;margin:0 0 12px}
+.cat .btn{background:none;color:var(--ink);padding:4px 0;border-bottom:1px solid var(--ink);border-radius:0}
+.cat-art{width:28%;height:136px;flex-shrink:0;overflow:hidden;font-size:0}
+.cat-art img{width:100%;height:100%;object-fit:cover}
+.cat-accessories .cat-art img{object-fit:contain;mix-blend-mode:multiply}
+.featured-grid,.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.product,.featured-card{border:0;border-radius:0;background:transparent;overflow:hidden}
+.product img,.product-image,.featured-card img{width:100%;height:clamp(170px,21vw,285px);object-fit:contain;background:#ebe7dd;padding:12px;display:block}
+.featured-card img{object-fit:contain}
+.product-info,.featured-info{padding:13px 0;border-bottom:1px solid var(--line)}
+.product-info h3,.featured-info h3{font-size:16px;font-weight:600;margin:0 0 6px}
+.product-actions{margin-top:10px}
+.product-actions .btn{padding:0;background:transparent;color:var(--ink);border:0;font-size:13px;text-decoration:underline;text-underline-offset:3px}
+.price-display{gap:3px}
+.sale-product-label{border-radius:0}
+.features{margin:32px 0 0;padding:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);gap:0}
+.feature{background:none;border-radius:0;text-align:left;padding:3px 16px;font-size:14px;font-weight:600}
+.feature+.feature{border-left:1px solid var(--line)}
+.feature span{display:inline;font-size:11px;color:var(--gold);margin:0 8px 0 0;letter-spacing:.08em}
+.notice,.return-panel{border-radius:0;background:#f0ede5}
+.page-title{font-size:clamp(36px,5vw,60px)}
+.page:not(#home){padding-top:34px}
+.detail-image,.accessory-detail-image{border-radius:0}
+footer{background:#252521;margin-top:38px}
+footer .logo{color:#fff}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+@media(max-width:800px){
+ .nav,.wrap{padding-left:18px;padding-right:18px}
+ .hero{grid-template-columns:1fr 1fr;min-height:0}
+ .hero-copy{padding:26px 22px}
+ .hero h1{font-size:clamp(38px,6vw,54px)}
+ .hero-art{min-height:260px;padding:18px 15px 38px}
+ .hero-art img{width:90%}
+ .featured-grid,.grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .cat{min-height:150px;padding:16px}
+ .cat-art{height:110px}
+ .features{grid-template-columns:1fr}
+ .feature+.feature{border-left:0}
+}
+@media(max-width:560px){
+ .nav{padding:14px 15px}
+ .wrap{padding:0 15px}
+ .hero{grid-template-columns:1fr;margin-top:15px}
+ .hero-copy{padding:28px 22px 22px}
+ .hero-art{min-height:210px;padding:12px 18px 34px}
+ .hero-art img{width:auto;height:190px}
+ .hero-caption{bottom:9px;left:13px;right:13px;font-size:9px}
+ .section{padding-top:26px}
+ .featured-grid,.grid{gap:12px}
+ .product img,.product-image,.featured-card img{height:165px;padding:8px}
+ .cat-art{width:26%}
+ .topbar{font-size:10px;letter-spacing:.04em}
+}
+
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"NEXORA Pakistan","url":"https://mohibkashif5880-afk.github.io/Nexora/","logo":"https://mohibkashif5880-afk.github.io/Nexora/nexora-concept.png","description":"Online store for men's watches and mobile accessories in Pakistan."}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"NEXORA Pakistan","url":"https://mohibkashif5880-afk.github.io/Nexora/"}</script>
@@ -670,11 +758,7 @@ footer{
 
 <body>
 
-<div class="topbar">
-🚚 CASH ON DELIVERY ACROSS PAKISTAN &nbsp; | &nbsp;
-DELIVERY WITHIN 7 WORKING DAYS &nbsp; | &nbsp;
-WHATSAPP: 03219571152
-</div>
+<div class="topbar">NEXORA PAKISTAN &nbsp; / &nbsp; Cash on Delivery nationwide</div>
 
 <header>
 <div class="nav">
@@ -685,8 +769,7 @@ WHATSAPP: 03219571152
 <a href="#" onclick="showPage('accessories');return false">Accessories</a>
 <a href="#" onclick="showPage('watches');return false">Watches</a>
 <a href="#" onclick="showPage('contact');return false">Contact Us</a>
-<a href="#" onclick="showPage('privacy');return false">Privacy</a>
-<a href="#" onclick="showPage('returns');return false">Returns</a>
+
 </nav>
 
 <div>
@@ -712,60 +795,46 @@ WHATSAPP: 03219571152
 <main class="wrap">
 
 <section id="home" class="page show">
-
 <div class="hero">
-<div class="hero-copy">
-<div class="eyebrow">WELCOME TO NEXORA</div>
-<h1>Technology<br>meets <span style="color:var(--gold)">Style.</span></h1>
-<p>Discover everyday tech essentials and timeless men's watches, all in one place.</p>
-<button class="btn gold" onclick="showPage('accessories')">Shop accessories →</button>
-<button class="btn light" onclick="showPage('watches')">Explore watches</button>
+ <div class="hero-copy">
+  <div class="eyebrow">NEXORA PAKISTAN / TECHNOLOGY MEETS STYLE</div>
+  <h1>Technology<br>meets style.</h1>
+  <p>Wireless audio, mobile essentials and men's watches for the everyday.</p>
+  <div class="hero-actions">
+   <button class="btn gold" onclick="openAccessoryDetail(0)">Explore featured earbuds →</button>
+   <button class="btn light" onclick="showPage('watches')">Shop watches</button>
+  </div>
+ </div>
+ <div class="hero-art">
+  <img src="assets/wireless-earbuds-display-case.webp" alt="Audionic Trance Airbud 810 with display charging case">
+  <div class="hero-caption"><span>Featured audio</span><span>Trance Airbud 810</span></div>
+ </div>
 </div>
-
-<div class="hero-art">
-<img src="assets/nexora-concept.png" alt="NEXORA collection concept">
-</div>
-</div>
-
 <div class="section">
-<div class="section-head">
-<div>
-<div class="eyebrow">EXPLORE</div>
-<h2>Shop by category</h2>
+ <div class="section-head"><div><div class="eyebrow">Collections</div><h2>Shop by category</h2></div></div>
+ <div class="categories">
+  <div class="cat cat-accessories">
+   <div><h3>Mobile accessories</h3><p class="muted">Audio and charging essentials</p>
+    <button class="btn" onclick="showPage('accessories')">Explore collection →</button></div>
+   <div class="cat-art"><img src="assets/audionic-silver-earbuds.webp" alt=""></div>
+  </div>
+  <div class="cat">
+   <div><h3>Men's watches</h3><p class="muted">Classic and statement designs</p>
+    <button class="btn" onclick="showPage('watches')">Explore collection →</button></div>
+   <div class="cat-art"><img src="assets/watch-2-1.jpg" alt="" loading="lazy"></div>
+  </div>
+ </div>
 </div>
+<div class="section">
+ <div class="section-head"><div><div class="eyebrow">From the collection</div><h2>Featured products</h2></div></div>
+ <div id="featuredGrid" class="featured-grid"></div>
 </div>
-
-<div class="categories">
-<div class="cat">
-<div>
-<h3>Mobile Accessories</h3>
-<p class="muted">Earbuds, chargers, cables & headphones</p>
-<button class="btn" onclick="showPage('accessories')">Explore collection →</button>
-</div>
-<div class="cat-art">🎧</div>
-</div>
-
-<div class="cat">
-<div>
-<h3>Men's Watches</h3>
-<p class="muted">Everyday classics and statement styles</p>
-<button class="btn" onclick="showPage('watches')">Explore collection →</button>
-</div>
-<div class="cat-art">⌚</div>
-</div>
-</div>
-</div>
-
 <div class="features">
-<div class="feature"><span>🚚</span>Delivery across Pakistan</div>
-<div class="feature"><span>📦</span>Within 7 working days</div>
-<div class="feature"><span>💵</span>Cash on Delivery</div>
+ <div class="feature"><span>01</span> Delivery across Pakistan</div>
+ <div class="feature"><span>02</span> Within 7 working days</div>
+ <div class="feature"><span>03</span> Cash on Delivery</div>
 </div>
-
-<div class="notice">
-Need help before ordering? Contact NEXORA on WhatsApp: <strong>03219571152</strong>.
-</div>
-
+<div class="notice">Questions about an order? <a href="https://wa.me/923219571152" target="_blank" rel="noopener"><strong>Chat with NEXORA on WhatsApp →</strong></a></div>
 </section>
 
 <section id="accessories" class="page">
@@ -1434,7 +1503,23 @@ document.getElementById('checkoutForm').addEventListener('submit',async e=>{
  }
 });
 
+
+function renderFeatured(){
+ const picks=[
+  {p:accessories[0],image:accessories[0].image,action:'openAccessoryDetail(0)'},
+  {p:accessories[10],image:accessories[10].image,action:'openAccessoryDetail(10)'},
+  {p:watchProducts[0],image:watchProducts[0].variants[0].image,action:'openWatchDetail(0)'},
+  {p:watchProducts[1],image:watchProducts[1].variants[0].image,action:'openWatchDetail(1)'}
+ ];
+ document.getElementById('featuredGrid').innerHTML=picks.map(({p,image,action})=>
+  '<article class="featured-card"><button class="product-click" onclick="'+action+'">'+
+  '<img src="assets/'+image+'" alt="" loading="lazy"><div class="featured-info"><h3>'+p.name+'</h3>'+
+  priceMarkup(p.price)+'</div></button></article>'
+ ).join('');
+}
+
 renderProducts();
+renderFeatured();
 updateCheckoutSummary();
 
 // Open the existing in-app product detail and cart flow when arriving from an SEO product page.
