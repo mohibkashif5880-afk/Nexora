@@ -870,11 +870,11 @@ nav.open{background:#191b20;border-color:var(--line)}
 </div>
 </header>
 
-<div id="saleBanner" class="sale-banner">
+<div id="saleBanner" class="sale-banner" style="display:none">
  <div class="sale-banner-inner">
   <div>
-   <div class="sale-heading">12.12 MEGA SALE</div>
-   <div class="sale-subtitle">Special prices on watches & accessories</div>
+   <div class="sale-heading">NEW YEAR WATCH SALE</div>
+   <div class="sale-subtitle">New Year offers on NEXORA watches</div>
   </div>
   <div class="sale-countdown">
    <span>SALE ENDS IN</span>
@@ -1243,44 +1243,36 @@ let saleExpiredHandled=false;
 
 const ORDER_SCRIPT_URL='https://script.google.com/macros/s/AKfycbyDqr8QwBJhtCxS1rzX9XElIRVxJ2bV1ayQRoX4_W0xEmImgkBrihOMsLSMJlll4qFbdQ/exec';
 
-/* 12.12 promotion ends at 11:59 PM Pakistan time on 13 December 2026. */
-const SALE_END=new Date('2026-12-13T23:59:59+05:00').getTime();
+/* Set the approved real watch discount before launch. Zero keeps the sale disabled. */
+const WATCH_DISCOUNT_PERCENT=0;
+const SALE_END=new Date('2027-01-04T23:59:59+05:00').getTime();
 
 function money(amount){
  return Number(amount).toLocaleString('en-PK');
 }
 
 function saleIsActive(){
- return Date.now()<=SALE_END;
+ return WATCH_DISCOUNT_PERCENT>0 && WATCH_DISCOUNT_PERCENT<100 && Date.now()<=SALE_END;
 }
 
-/*
- Reference price is a comparison amount calculated as 2x the current price.
- It is not represented as a previous selling price.
- The actual current price remains the selling and checkout price.
-*/
-function priceMarkup(price){
+// The catalog price is the regular price; only actual discounts are crossed out.
+function watchPrice(price){
+ if(price===null||price===undefined)return price;
+ return saleIsActive()?Math.round(Number(price)*(1-WATCH_DISCOUNT_PERCENT/100)):Number(price);
+}
+
+function priceMarkup(price,isWatch=false){
  if(price===null||price===undefined){
   return '<strong class="product-price">Price coming soon</strong>';
  }
-
- if(!saleIsActive()){
+ if(!isWatch||!saleIsActive()){
   return '<strong class="product-price">PKR '+money(price)+'</strong>';
  }
-
- const referencePrice=Number(price)*2;
-
- return `
-  <div class="price-display">
-   <span class="sale-product-label">12.12 SPECIAL PRICE</span>
-   <span class="reference-price">
-    Reference price:
-    <s>PKR ${money(referencePrice)}</s>
-    <span class="reference-note">(2× current price)</span>
-   </span>
-   <strong class="actual-price">PKR ${money(price)}</strong>
-  </div>
- `;
+ return `<div class="price-display">
+   <span class="sale-product-label">NEW YEAR SALE</span>
+   <span class="reference-price">Regular price: <s>PKR ${money(price)}</s></span>
+   <strong class="actual-price">PKR ${money(watchPrice(price))}</strong>
+  </div>`;
 }
 
 function updateSaleCountdown(){
@@ -1291,7 +1283,7 @@ function updateSaleCountdown(){
 
  const remaining=SALE_END-Date.now();
 
- if(remaining<=0){
+ if(remaining<=0||!saleIsActive()){
   banner.style.display='none';
 
   if(!saleExpiredHandled){
@@ -1302,7 +1294,7 @@ function updateSaleCountdown(){
 
    if(document.getElementById('watchDetail').classList.contains('show')){
     document.getElementById('detailPrice').innerHTML=
-     priceMarkup(watchProducts[currentWatchIndex].price);
+     priceMarkup(watchProducts[currentWatchIndex].price,true);
    }
 
    if(document.getElementById('accessoryDetail').classList.contains('show')){
@@ -1319,6 +1311,7 @@ function updateSaleCountdown(){
   return;
  }
 
+ banner.style.display='';
  const days=Math.floor(remaining/(1000*60*60*24));
  const hours=Math.floor((remaining/(1000*60*60))%24);
  const minutes=Math.floor((remaining/(1000*60))%60);
@@ -1333,6 +1326,7 @@ function getDeliveryCharge(city){
 }
 
 function updateCheckoutSummary(){
+ cart.forEach(item=>{if(item.regularWatchPrice!==null && item.regularWatchPrice!==undefined)item.price=watchPrice(item.regularWatchPrice);});
  const city=document.querySelector('#checkoutForm [name="city"]').value;
  const subtotal=cart.reduce((sum,x)=>sum+x.price,0);
  const delivery=city.trim()?getDeliveryCharge(city):0;
@@ -1364,13 +1358,13 @@ function toast(message){
  setTimeout(()=>t.style.display='none',2400);
 }
 
-function addCart(name,variant='',price=null){
+function addCart(name,variant='',price=null,regularWatchPrice=null){
  if(price===null||price===undefined||!Number.isFinite(Number(price))||Number(price)<=0){
   toast('Price coming soon. Please contact us.');
   return;
  }
 
- cart.push({name,variant,price:Number(price)});
+ cart.push({name,variant,price:Number(price),regularWatchPrice});
  document.getElementById('cartCount').textContent=cart.length;
  toast(name+' added to cart');
  updateCheckoutSummary();
@@ -1402,7 +1396,7 @@ function renderProducts(){
     <img src="assets/${v.image}" alt="${p.name} men's watch at NEXORA Pakistan" loading="lazy" onerror="this.outerHTML='<div class=\'product-image\'>⌚</div>'">
     <div class="product-info">
      <h3>${p.name}</h3>
-     ${priceMarkup(p.price)}
+     ${priceMarkup(p.price,true)}
      <small>${p.variants.length>1?p.variants.length+' colour options':'Individual watch design'}</small>
      <div class="product-actions"><span class="btn" style="display:block;text-align:center">View Details</span></div>
     </div>
@@ -1448,7 +1442,7 @@ function openWatchDetail(i){
  const p=watchProducts[i];
 
  document.getElementById('detailName').textContent=p.name;
- document.getElementById('detailPrice').innerHTML=priceMarkup(p.price);
+ document.getElementById('detailPrice').innerHTML=priceMarkup(p.price,true);
  document.getElementById('detailImage').src='assets/'+p.variants[0].image;
  document.getElementById('detailImage').alt=p.name;
 
@@ -1483,7 +1477,7 @@ function addCurrentWatchToCart(){
  const p=watchProducts[currentWatchIndex];
  const v=p.variants[currentVariantIndex];
 
- addCart(p.name,v.label,p.price);
+ addCart(p.name,v.label,watchPrice(p.price),p.price);
 }
 
 function renderCart(){
@@ -1530,6 +1524,7 @@ document.querySelector('#checkoutForm [name="city"]').addEventListener('input',u
 document.getElementById('checkoutForm').addEventListener('submit',async e=>{
  e.preventDefault();
 
+ updateCheckoutSummary();
  const msg=document.getElementById('checkoutMessage');
  const btn=e.target.querySelector('button[type="submit"]');
 
@@ -1609,7 +1604,7 @@ function renderFeatured(){
  document.getElementById('featuredGrid').innerHTML=picks.map(({p,image,action})=>
   '<article class="featured-card"><button class="product-click" onclick="'+action+'">'+
   '<img src="assets/'+image+'" alt="" loading="lazy"><div class="featured-info"><h3>'+p.name+'</h3>'+
-  priceMarkup(p.price)+'</div></button></article>'
+  priceMarkup(p.price,action.startsWith('openWatchDetail'))+'</div></button></article>'
  ).join('');
 }
 
